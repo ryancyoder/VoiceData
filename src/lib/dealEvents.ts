@@ -46,6 +46,9 @@ export function mapRawDealEvents(
     return {
       ...rest,
       next_action: nextActionTitleByDeal?.get(d.id) ?? null,
+      // The deal's own column, which the line above would otherwise hide.
+      // Read by the Pipeline watch app.
+      deal_next_action: rest.next_action ?? null,
       site_plan_photos: sitePlanPhotosByDeal?.get(d.id) ?? [],
       property: properties ? { ...properties, contact: properties.contacts ?? null } : null,
       events: (events ?? [])

@@ -208,6 +208,9 @@ export interface Deal {
   // `tasks` table) is flagged as this deal's next action, joined in at
   // fetch time. Never set directly; flag a task instead.
   next_action: string | null;
+  // The deal's own `next_action` column (what MasterDash shows), passed
+  // through untouched because `next_action` above is the task's title.
+  deal_next_action?: string | null;
   // The deal's ⚡ next-action photo (a deal_photos id) — chosen in the photo
   // gallery and surfaced on the Next Actions page / Next Action Photos album.
   next_action_photo_id: number | null;
